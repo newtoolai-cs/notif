@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Update</title>
+<style>
+  :root{
+    --orange: #FF7A45;
+    --pink: #FF4D8D;
+    --card-bg: #FFFFFF;
+    --divider: #F0EDF2;
+    --desc-gray: #7A7585;
+    --title-dark: #241B2E;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    width:100%;
+    overflow:hidden;
+    font-family: -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  body{
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,180,90,0.9) 0%, transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(255,77,141,0.75) 0%, transparent 50%),
+      radial-gradient(circle at 50% 90%, rgba(123,58,237,0.6) 0%, transparent 55%),
+      linear-gradient(160deg, #3A1568 0%, #1B0B3A 60%, #10061F 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    position:relative;
+  }
+
+  .stack{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width: min(88vw, 360px);
+    z-index:1;
+  }
+
+  .card{
+    position:relative;
+    width:100%;
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(30,5,50,0.45);
+    overflow:hidden;
+    transform: scale(1);
+    opacity:1;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+
+  .card.dismissed{
+    transform: scale(0.85);
+    opacity:0;
+    pointer-events:none;
+  }
+
+  .top-bar{
+    height:6px;
+    width:100%;
+    background: linear-gradient(90deg, var(--orange), var(--pink));
+  }
+
+  .card-body{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding: 28px 26px 18px;
+  }
+
+  .icon-badge{
+    position:relative;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(30,5,50,0.16), 0 0 0 1px rgba(30,5,50,0.06) inset;
+  }
+
+  .star-svg{
+    width:30px;
+    height:30px;
+  }
+
+  .check-badge{
+    position:absolute;
+    right:-3px;
+    bottom:-3px;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background: #2EE6C9;
+    border: 2px solid #fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 2px 6px rgba(30,5,50,0.25);
+  }
+
+  .check-badge svg{
+    width:11px;
+    height:11px;
+  }
+
+  .title{
+    font-size: 12px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--orange), var(--pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .desc{
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--title-dark);
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+
+  .subdesc{
+    font-size: 13.5px;
+    color: var(--desc-gray);
+    line-height: 1.5;
+  }
+
+  .divider{
+    height:1px;
+    background: var(--divider);
+    width:100%;
+  }
+
+  .stat-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding: 14px 18px;
+    text-align:center;
+  }
+
+  .dot-wrap{
+    position:relative;
+    width:10px;
+    height:10px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+
+  .dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background: var(--pink);
+    position:relative;
+    z-index:2;
+  }
+
+  .dot-glow{
+    position:absolute;
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background: rgba(255,77,141,0.22);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse{
+    0%   { transform: scale(0.6); opacity:0.7; }
+    50%  { transform: scale(1.15); opacity:0.2; }
+    100% { transform: scale(0.6); opacity:0.7; }
+  }
+
+  .count{
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--pink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .count-label{
+    font-size: 13px;
+    color: var(--desc-gray);
+    font-weight: 500;
+  }
+
+  .cta-wrap{
+    padding: 8px 22px 22px;
+  }
+
+  .ok-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:50px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--orange), var(--pink));
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #fff;
+    cursor:pointer;
+    user-select:none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 12px 24px rgba(255,77,141,0.35);
+    transition: transform .12s ease;
+  }
+
+  .ok-btn:active{
+    transform: scale(0.97);
+  }
+</style>
+</head>
+<body>
+
+  <div class="stack">
+    <div class="card" id="card">
+      <div class="top-bar"></div>
+      <div class="card-body">
+        <div class="icon-badge">
+          <svg class="star-svg" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5l2.47 5.87 6.35.55-4.83 4.17 1.47 6.2L12 15.9l-5.46 3.39 1.47-6.2-4.83-4.17 6.35-.55L12 2.5z" fill="#FF2D6C"/>
+          </svg>
+          <span class="check-badge">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <div class="title">Account Update</div>
+        <div class="desc">System notification</div>
+        <div class="subdesc">A bonus reward is waiting in your account</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="stat-row">
+        <span class="dot-wrap"><span class="dot-glow"></span><span class="dot"></span></span>
+        <span class="count" id="count">2,108</span>
+        <span class="count-label">rewards claimed today</span>
+      </div>
+
+      <div class="cta-wrap">
+        <div class="ok-btn" id="okBtn">Got it</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const card = document.getElementById('card');
+
+  document.getElementById('okBtn').addEventListener('click', () => {
+    card.classList.add('dismissed');
+  });
+
+  let count = 2108;
+  const countEl = document.getElementById('count');
+
+  function formatCount(n){
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function tick(){
+    count += 1;
+    countEl.textContent = formatCount(count);
+    const next = 1200 + Math.random() * 1800;
+    setTimeout(tick, next);
+  }
+  setTimeout(tick, 1600);
+</script>
+
+</body>
+</html>
